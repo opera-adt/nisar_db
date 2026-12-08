@@ -87,10 +87,10 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+from nisar_db.filenames import NISARCollection, product_folder
 from nisar_db.search.cmr import fetch_umm_by_granule_ur
 
 from collect_granule_flags import (
-    COLLECTIONS,
     _flag,
     _text,
     load_cache,
@@ -148,8 +148,7 @@ def _session() -> requests.Session:
 
 def qa_url(gid: str) -> str:
     """Return the HTTPS URL of a granule's ``QA_STATS.h5``."""
-    kind = gid.split("_")[3]
-    return QA_URL.format(collection=COLLECTIONS[kind], gid=gid)
+    return QA_URL.format(collection=product_folder(gid), gid=gid)
 
 
 def hist_stats(bins: np.ndarray, density: np.ndarray) -> dict[str, float] | None:
@@ -497,8 +496,8 @@ def cmr_orbit_types(ids: list[str], batch: int = 50) -> dict[str, str]:
     """
     out: dict[str, str] = {}
     for kind, short_name in (
-        ("GSLC", "NISAR_L2_GSLC_PROVISIONAL_V1"),
-        ("GUNW", "NISAR_L2_GUNW_PROVISIONAL_V1"),
+        ("GSLC", list(NISARCollection.GSLC_SEARCH_SHORT_NAMES)),
+        ("GUNW", list(NISARCollection.GUNW_SEARCH_SHORT_NAMES)),
     ):
         names = [g for g in ids if g.split("_")[3] == kind]
         if not names:

@@ -464,7 +464,7 @@ def _one_per_name(
 
 
 def fetch_umm_by_granule_ur(
-    short_name: str, granule_urs: List[str], batch: int = 50
+    short_name: Union[str, List[str]], granule_urs: List[str], batch: int = 50
 ) -> List[Dict[str, Any]]:
     """Fetch the UMM-G records of named granules, recovering any CMR drops.
 
@@ -474,8 +474,8 @@ def fetch_umm_by_granule_ur(
 
     Parameters
     ----------
-    short_name : str
-        CMR collection short name the granules belong to.
+    short_name : str or list of str
+        CMR collection short name(s) the granules belong to.
     granule_urs : list of str
         Granule names (``GranuleUR``).
     batch : int

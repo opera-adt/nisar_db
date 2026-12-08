@@ -16,11 +16,9 @@ from typing import Any
 
 import requests
 
+from nisar_db.filenames import product_folder
+
 GID = re.compile(r"^NISAR_L2_PR_(GSLC|GUNW)_[A-Za-z0-9_]+$")
-COLLECTIONS = {
-    "GSLC": "NISAR_L2_GSLC_PROVISIONAL_V1",
-    "GUNW": "NISAR_L2_GUNW_PROVISIONAL_V1",
-}
 BROWSE_URL = "https://nisar.asf.earthdatacloud.nasa.gov/BROWSE/{collection}/{gid}/{gid}_LATLON.png"
 
 #: Layer names and what they show; all but ``browse`` come from the QA report.
@@ -58,11 +56,11 @@ _CACHE_SIZE = 64
 def browse_url(gid: str) -> str:
     """Return the public browse PNG's URL for a GSLC or GUNW granule.
 
-    >>> browse_url("NISAR_L2_PR_GUNW_x")[-29:]
-    'NISAR_L2_PR_GUNW_x_LATLON.png'
+    >>> browse_url("NISAR_L2_PR_GSLC_001_062_A_019_2005_DHDH_A_20250927T114508"
+    ...            "_20250927T114542_P05036_P_F_J_001").split("/")[4]
+    'NISAR_L2_GSLC_V1'
     """
-    kind = gid.split("_")[3]
-    return BROWSE_URL.format(collection=COLLECTIONS[kind], gid=gid)
+    return BROWSE_URL.format(collection=product_folder(gid), gid=gid)
 
 
 def _shrink(raw: bytes, max_side: int) -> tuple[bytes, dict]:

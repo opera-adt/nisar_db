@@ -70,7 +70,8 @@ from typing import TYPE_CHECKING
 from urllib.parse import parse_qs, urlparse
 
 import requests
-from collect_granule_flags import BLOCK_SIZE, COLLECTIONS, product_url
+from collect_granule_flags import BLOCK_SIZE, product_url
+from nisar_db.filenames import product_folder
 
 if TYPE_CHECKING:
     from PIL import Image
@@ -221,8 +222,7 @@ def _get(session: requests.Session, url: str, **kwargs: object) -> requests.Resp
 
 def report_url(gid: str) -> str:
     """Return the HTTPS URL of a granule's QA report."""
-    kind = gid.split("_")[3]
-    return REPORT_URL.format(collection=COLLECTIONS[kind], gid=gid)
+    return REPORT_URL.format(collection=product_folder(gid), gid=gid)
 
 
 def _cc_mask(image: Image.Image) -> Image.Image:
