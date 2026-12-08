@@ -24,7 +24,9 @@ one origin, so no browser rule stands between them: Chrome otherwise asks for
 "local network access" before a public site may reach a program on this
 computer, and may refuse it. When the browser runs on another computer than
 the helper (a laptop viewing a server), forward the port, e.g.
-``ssh -L 8797:127.0.0.1:8797 <server>``, and open the same address there.
+``ssh -L 8797:127.0.0.1:8797 <server>`` or VS Code's Ports panel, and open
+the same address there. The helper listens on both loopback addresses
+(127.0.0.1 and ::1), so a forwarder that resolves ``localhost`` to either works.
 
 Endpoints (all JSON or PNG, with permissive CORS so the published viewer can
 call it):
@@ -59,6 +61,7 @@ import json
 import netrc
 import os
 import re
+import socket
 import subprocess
 import sys
 import threading
@@ -816,6 +819,45 @@ def make_handler(
     return Handler
 
 
+class _IPv6HTTPServer(ThreadingHTTPServer):
+    address_family = socket.AF_INET6
+
+    def server_bind(self) -> None:
+        # The IPv4 server holds 127.0.0.1; this one must not claim it too.
+        self.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 1)
+        super().server_bind()
+
+
+def loopback_servers(
+    port: int, handler: type[BaseHTTPRequestHandler]
+) -> list[ThreadingHTTPServer]:
+    """Bind ``handler`` to ``port`` on 127.0.0.1 and, where it exists, ::1.
+
+    Only loopback addresses, so the helper stays unreachable from other
+    machines. ``localhost`` can resolve to ``::1`` first, and a forwarder that
+    does not fall back to IPv4 -- VS Code's Remote-SSH port forwarding -- gets
+    a refused connection from an IPv4-only server. ``port=0`` picks a free port
+    for IPv4 and reuses it for IPv6.
+    """
+    servers = [ThreadingHTTPServer(("127.0.0.1", port), handler)]
+    try:
+        servers.append(_IPv6HTTPServer(("::1", servers[0].server_port), handler))
+    except OSError as exc:
+        print(f"IPv6 loopback unavailable, serving IPv4 only: {exc}", flush=True)
+    return servers
+
+
+def serve(servers: list[ThreadingHTTPServer]) -> None:
+    """Serve every server until the first one stops."""
+    for extra in servers[1:]:
+        threading.Thread(target=extra.serve_forever, daemon=True).start()
+    try:
+        servers[0].serve_forever()
+    finally:
+        for server in servers:
+            server.server_close()
+
+
 def main(argv: list[str] | None = None) -> None:
     """Command-line entry point."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -847,17 +889,17 @@ def main(argv: list[str] | None = None) -> None:
     )
     args = parser.parse_args(argv)
     args.cache_dir.mkdir(parents=True, exist_ok=True)
-    server = ThreadingHTTPServer(
-        ("127.0.0.1", args.port),
+    servers = loopback_servers(
+        args.port,
         make_handler(
             QaCache(args.cache_dir, EarthdataAuth()),
             ViewerPage(args.viewer_html),
             ViewBuilds(args.cache_dir, args.trackframe_gpkg, args.catalog_dir),
         ),
     )
+    hosts = "127.0.0.1 and [::1]" if len(servers) > 1 else "127.0.0.1"
     print(
-        f"QA helper on http://127.0.0.1:{args.port} (cache {args.cache_dir})",
-        flush=True,
+        f"QA helper on {hosts}, port {args.port} (cache {args.cache_dir})", flush=True
     )
     print(f"Open the viewer at http://127.0.0.1:{args.port}/", flush=True)
     source = EarthdataAuth().source
@@ -869,7 +911,7 @@ def main(argv: list[str] | None = None) -> None:
         ),
         flush=True,
     )
-    server.serve_forever()
+    serve(servers)
 
 
 if __name__ == "__main__":
