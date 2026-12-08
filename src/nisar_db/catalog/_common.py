@@ -47,36 +47,66 @@ def create_database(db_path: str, table: str, schema: str) -> duckdb.DuckDBPyCon
     return conn
 
 
-def extract_urls(links) -> dict:
-    """Map a granule's CMR links to url / s3_url / browse_url / metadata_url.
+def _link_key(rel: str, href: str) -> str | None:
+    """Return the catalog column a CMR link fills, or None for one it skips."""
+    # ASF publishes the direct-access path under its own ``s3#`` rel; older
+    # granules carry it as a ``data#`` link with an s3:// href.
+    if rel == _S3_REL or (rel == _DATA_REL and href.startswith("s3://")):
+        return "s3_url"
+    if rel == _DATA_REL:
+        return "url"
+    if rel == _BROWSE_REL:
+        return "browse_url"
+    if rel == _METADATA_REL:
+        return "metadata_url"
+    return None
+
+
+def pick_links(links) -> dict[str, dict]:
+    """Return the CMR link each catalog URL column takes, by column.
 
     The first link of each kind wins. CMR lists a granule's own links first and
     appends collection-level ones that reuse the same ``rel`` -- the ASF and
     Earthdata search pages both arrive as ``data#`` -- so letting later links
     overwrite stores the search page instead of the granule.
     """
-    urls: dict = {}
+    picked: dict[str, dict] = {}
     for link in links or []:
-        rel = link.get("rel", "")
         href = link.get("href", "")
-        if not href:
-            continue
+        key = _link_key(link.get("rel", ""), href) if href else None
+        if key is not None:
+            picked.setdefault(key, link)
+    return picked
 
-        # ASF publishes the direct-access path under its own ``s3#`` rel; older
-        # granules carry it as a ``data#`` link with an s3:// href.
-        if rel == _S3_REL or (rel == _DATA_REL and href.startswith("s3://")):
-            key = "s3_url"
-        elif rel == _DATA_REL:
-            key = "url"
-        elif rel == _BROWSE_REL:
-            key = "browse_url"
-        elif rel == _METADATA_REL:
-            key = "metadata_url"
-        else:
-            continue
 
-        urls.setdefault(key, href)
-    return urls
+def extract_urls(links) -> dict:
+    """Map a granule's CMR links to url / s3_url / browse_url / metadata_url."""
+    return {key: link["href"] for key, link in pick_links(links).items()}
+
+
+def slim_catalog_entry(entry: dict) -> dict:
+    """Keep only what a catalog row reads from an atom-JSON entry.
+
+    An entry lists ~47 links (every browse PNG, KML, QA file and log, over
+    HTTPS and S3) and takes ~38 kB in memory; a row reads the id, the name and
+    the (at most four) links :func:`pick_links` chooses.
+
+    >>> entry = {"id": "G1-ASF", "title": "g", "updated": "2026-12-08",
+    ...          "links": [{"rel": _DATA_REL, "href": "https://x/g.h5", "type": "a"},
+    ...                    {"rel": _DATA_REL, "href": "https://x/g.kml"},
+    ...                    {"rel": "other", "href": "https://x/g.log"}]}
+    >>> slim = slim_catalog_entry(entry)
+    >>> slim["id"], slim["title"], [link["href"] for link in slim["links"]]
+    ('G1-ASF', 'g', ['https://x/g.h5'])
+    """
+    return {
+        "id": entry.get("id", ""),
+        "title": entry.get("title", ""),
+        "links": [
+            {"rel": link.get("rel", ""), "href": link["href"]}
+            for link in pick_links(entry.get("links")).values()
+        ],
+    }
 
 
 def extract_metadata(

@@ -803,6 +803,7 @@ def search_nisar_granules(
     max_results: Optional[int] = None,
     max_workers: int = 4,
     output_format: str = "json",  # noqa: ARG001  # kept for backward compatibility
+    slim: Optional[Slim] = None,
 ) -> pd.DataFrame:
     """Search CMR and return a flat granule DataFrame for the catalog builders.
 
@@ -829,6 +830,10 @@ def search_nisar_granules(
         Kept for backward compatibility; the echo10 ``granules.json`` endpoint
         is always used because its ``links`` carry the ``rel`` values the
         catalog extractor expects.
+    slim : callable, optional
+        Applied to each atom-JSON entry as its page arrives (see
+        :func:`fetch_cmr_pages`); the catalog builders keep only the links
+        they store.
 
     Returns
     -------
@@ -844,6 +849,7 @@ def search_nisar_granules(
         params,
         max_workers=max_workers,
         rate_limit_delay=rate_limit_delay,
+        slim=slim,
     )
 
     rows = []

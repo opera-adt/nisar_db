@@ -18,6 +18,7 @@ from nisar_db.catalog._common import (
     create_database,
     extract_metadata,
     generate_track_frame_json,
+    slim_catalog_entry,
     update_database,
     write_catalog_json,
 )
@@ -72,6 +73,7 @@ def search_gunw_products(max_results: int | None = None) -> pd.DataFrame:
 
     results = search_nisar_granules(
         short_name=list(NISARCollection.GUNW_SEARCH_SHORT_NAMES),
+        slim=slim_catalog_entry,
         provider=NISARCollection.DEFAULT_PROVIDER,
         max_results=max_results,
         output_format="umm_json",
