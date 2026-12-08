@@ -18,6 +18,7 @@ class NISARCollection:
     # GSLC Collections
     GSLC_BETA_V1_SHORT_NAME = "NISAR_L2_GSLC_BETA_V1"  # Current GSLC short name
     GSLC_PROVISIONAL_V1_SHORT_NAME = "NISAR_L2_GSLC_PROVISIONAL_V1"
+    GSLC_VALIDATED_V1_SHORT_NAME = "NISAR_L2_GSLC_V1"  # C3622244601-ASF
     GSLC_PR_SHORT_NAME = "NISAR_L2_PR_GSLC"  # Original/alternative GSLC short name
 
     # GUNW Collections
@@ -25,14 +26,34 @@ class NISARCollection:
         "NISAR_L2_GUNW_BETA_V1"  # Current GUNW short name (if available)
     )
     GUNW_PROVISIONAL_V1_SHORT_NAME = "NISAR_L2_GUNW_PROVISIONAL_V1"
+    GUNW_VALIDATED_V1_SHORT_NAME = "NISAR_L2_GUNW_V1"  # C3622247503-ASF
     GUNW_PR_SHORT_NAME = "NISAR_L2_PR_GUNW"  # Original/alternative GUNW short name
 
-    # Every collection per product type; searches default to PROVISIONAL only.
-    # CMR ORs multiple ``short_name`` values, so passing the whole tuple spans
-    # all listed collections in a single search.
+    # Every collection per product type. CMR ORs multiple ``short_name``
+    # values, so passing a whole tuple spans its collections in one search.
     # GSLC_PROVISIONAL_V1 is concept-id C2854332392-ASF.
-    GSLC_SHORT_NAMES = (GSLC_BETA_V1_SHORT_NAME, GSLC_PROVISIONAL_V1_SHORT_NAME)
-    GUNW_SHORT_NAMES = (GUNW_BETA_V1_SHORT_NAME, GUNW_PROVISIONAL_V1_SHORT_NAME)
+    GSLC_SHORT_NAMES = (
+        GSLC_BETA_V1_SHORT_NAME,
+        GSLC_PROVISIONAL_V1_SHORT_NAME,
+        GSLC_VALIDATED_V1_SHORT_NAME,
+    )
+    GUNW_SHORT_NAMES = (
+        GUNW_BETA_V1_SHORT_NAME,
+        GUNW_PROVISIONAL_V1_SHORT_NAME,
+        GUNW_VALIDATED_V1_SHORT_NAME,
+    )
+
+    # What searches use by default. Validated (CRID P05036 on) reprocesses the
+    # mission from 2025-09-27, so a frame/date can appear in both collections;
+    # ``duplicates.duplicate_groups`` keeps the newest CRID.
+    GSLC_SEARCH_SHORT_NAMES = (
+        GSLC_PROVISIONAL_V1_SHORT_NAME,
+        GSLC_VALIDATED_V1_SHORT_NAME,
+    )
+    GUNW_SEARCH_SHORT_NAMES = (
+        GUNW_PROVISIONAL_V1_SHORT_NAME,
+        GUNW_VALIDATED_V1_SHORT_NAME,
+    )
 
     # Provider
     DEFAULT_PROVIDER = (
