@@ -3175,7 +3175,9 @@ APP_JS = r"""
   function gidKind(gid){ return String(gid).split("_")[3]; }
   function productFolder(gid){
     const parts = String(gid).split("_"), kind = parts[3];
-    return PRODUCT_FOLDER[kind][parts[CRID_PART[kind]] >= VALIDATED_FIRST_CRID ? 1 : 0];
+    const crid = parts[CRID_PART[kind]];
+    const validated = crid[0] === VALIDATED_FIRST_CRID[0] && crid >= VALIDATED_FIRST_CRID;
+    return PRODUCT_FOLDER[kind][validated ? 1 : 0];
   }
   function browseUrl(gid, suffix){ return `${DATA_HOST}/BROWSE/${productFolder(gid)}/${gid}/${gid}${suffix}`; }
   function productFileUrl(gid, suffix){ return `${DATA_HOST}/NISAR/${productFolder(gid)}/${gid}/${gid}${suffix}`; }
