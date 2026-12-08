@@ -570,6 +570,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#building-the-viewer-without-cmr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building the viewer without CMR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-to-check-one-granule" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1000,6 +1011,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#building-the-viewer-without-cmr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building the viewer without CMR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-to-check-one-granule" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1203,6 +1225,8 @@ logs them as warnings.</p>
 <p>Write it from the command line with <code>--cmr-report</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>nisar-db<span class="w"> </span>search<span class="w"> </span>--product-type<span class="w"> </span>GUNW<span class="w"> </span>--max-results<span class="w"> </span><span class="m">0</span><span class="w"> </span>--cmr-report<span class="w"> </span>gunw_cmr_report.json
 </code></pre></div>
+<p>A local viewer build that saves its catalog (see below) stores the GSLC and
+GUNW reports in the catalog's <code>catalog.json</code>.</p>
 <h2 id="runtime-cost">Runtime cost<a class="headerlink" href="#runtime-cost" title="Permanent link">&para;</a></h2>
 <p>The extra cost is the atom-JSON listing, which every search pays, plus one
 concepts-endpoint request per missing or mislabelled granule. It therefore
@@ -1249,14 +1273,32 @@ concepts endpoint. A local search-and-rebuild over one box stays small. If the
 cost matters, the atom-JSON listing could run at the same time as the
 UMM-JSON walk, and the concepts endpoint could take more workers, which CMR
 may rate-limit.</p>
+<h2 id="building-the-viewer-without-cmr">Building the viewer without CMR<a class="headerlink" href="#building-the-viewer-without-cmr" title="Permanent link">&para;</a></h2>
+<p>A global search now takes half an hour, so a local build can save what it
+found and later builds can reuse it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Search CMR once and save the catalog next to the page</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>scripts/build_local_view.py<span class="w"> </span>--scope<span class="w"> </span>globe<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span>--output<span class="w"> </span>.qa_helper_cache/views/globe-20261021T190000.html<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span>--save-catalog<span class="w"> </span>.qa_helper_cache/catalogs/globe-20261021T190000
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1"># Rebuild any scope from it, with no CMR search</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>python<span class="w"> </span>scripts/build_local_view.py<span class="w"> </span>--scope<span class="w"> </span>na<span class="w"> </span>--output<span class="w"> </span>na.html<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span>--catalog<span class="w"> </span>.qa_helper_cache/catalogs/globe-20261021T190000
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="c1"># Or have the viewer's own search button build from it</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>python<span class="w"> </span>scripts/qa_browse_server.py<span class="w"> </span>--cache-dir<span class="w"> </span>.qa_helper_cache<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span>--catalog-dir<span class="w"> </span>.qa_helper_cache/catalogs/globe-20261021T190000
+</code></pre></div>
+<p>The page shows when its catalog was searched. A catalog saved from a box
+only serves pages inside that box.</p>
 <h2 id="how-to-check-one-granule">How to check one granule<a class="headerlink" href="#how-to-check-one-granule" title="Permanent link">&para;</a></h2>
 <p>A left-out granule shows one hit and no records in UMM-JSON, and comes back
 from the concepts endpoint:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">id</span><span class="o">=</span>G4245361810-ASF<span class="w">   </span><span class="c1"># a dropped P05023 GUNW</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"https://cmr.earthdata.nasa.gov/search/granules.umm_json?concept_id=</span><span class="nv">$id</span><span class="s2">"</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># {"hits":1,"took":34,"items":[]}</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"https://cmr.earthdata.nasa.gov/search/granules.json?concept_id=</span><span class="nv">$id</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-c<span class="w"> </span><span class="m">200</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"https://cmr.earthdata.nasa.gov/search/concepts/</span><span class="nv">$id</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-c<span class="w"> </span><span class="m">200</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nv">id</span><span class="o">=</span>G4245361810-ASF<span class="w">   </span><span class="c1"># a dropped P05023 GUNW</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"https://cmr.earthdata.nasa.gov/search/granules.umm_json?concept_id=</span><span class="nv">$id</span><span class="s2">"</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># {"hits":1,"took":34,"items":[]}</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"https://cmr.earthdata.nasa.gov/search/granules.json?concept_id=</span><span class="nv">$id</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-c<span class="w"> </span><span class="m">200</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"https://cmr.earthdata.nasa.gov/search/concepts/</span><span class="nv">$id</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-c<span class="w"> </span><span class="m">200</span>
 </code></pre></div>
 <h2 id="when-to-remove-the-workaround">When to remove the workaround<a class="headerlink" href="#when-to-remove-the-workaround" title="Permanent link">&para;</a></h2>
 <p>Keep it after CMR fixes the bug. When nothing is wrong, it costs only the
