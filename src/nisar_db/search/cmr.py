@@ -369,8 +369,11 @@ def recover_umm_items(
     return [found[cid] for cid in ids if cid in found]
 
 
-#: The UMM-G fields :meth:`NISARProduct.from_cmr_item` reads.
-_UMM_KEPT = ("GranuleUR", "TemporalExtent", "SpatialExtent", "AdditionalAttributes")
+#: The UMM-G fields :meth:`NISARProduct.from_cmr_item` reads whole.
+_UMM_KEPT = ("GranuleUR", "TemporalExtent", "SpatialExtent")
+#: The product's attributes, and ``ORBIT_TYPE``, which ``catalog_flags`` in
+#: ``scripts/collect_granule_qa.py`` reads from a product's metadata.
+_ATTRIBUTES_KEPT = frozenset((*NISARProduct.ATTRIBUTE_NAMES, "ORBIT_TYPE"))
 
 
 def slim_umm_item(item: Dict[str, Any]) -> Dict[str, Any]:
@@ -378,8 +381,9 @@ def slim_umm_item(item: Dict[str, Any]) -> Dict[str, Any]:
 
     A NISAR record is ~31 kB of JSON, ~70% of it ``RelatedUrls`` (47 links:
     every browse PNG, KML, QA file and log, over HTTPS and S3). Kept: the
-    concept id, the fields in ``_UMM_KEPT``, the CRID identifiers and the
-    links :meth:`NISARProduct.extract_urls_from_metadata` picks.
+    concept id, the fields in ``_UMM_KEPT``, the attributes in
+    ``_ATTRIBUTES_KEPT`` (8 of ~21), the CRID identifier and the links
+    :meth:`NISARProduct.extract_urls_from_metadata` picks.
 
     >>> item = {"meta": {"concept-id": "G1-ASF", "revision-id": 3},
     ...         "umm": {"GranuleUR": "g", "Platforms": [{}],
@@ -396,7 +400,18 @@ def slim_umm_item(item: Dict[str, Any]) -> Dict[str, Any]:
     umm = item.get("umm", {})
     picked = set(NISARProduct.extract_urls_from_metadata(umm).values())
     slim: Dict[str, Any] = {k: umm[k] for k in _UMM_KEPT if k in umm}
-    identifiers = (umm.get("DataGranule") or {}).get("Identifiers")
+    attributes = [
+        {"Name": a["Name"], "Values": a.get("Values")}
+        for a in umm.get("AdditionalAttributes") or []
+        if a.get("Name") in _ATTRIBUTES_KEPT
+    ]
+    if attributes:
+        slim["AdditionalAttributes"] = attributes
+    identifiers = [
+        {"Identifier": i.get("Identifier"), "IdentifierType": "CRID"}
+        for i in (umm.get("DataGranule") or {}).get("Identifiers") or []
+        if i.get("IdentifierType") == "CRID"
+    ]
     if identifiers:
         slim["DataGranule"] = {"Identifiers": identifiers}
     links = umm.get("RelatedUrls") or []
