@@ -7,7 +7,9 @@ records (~31 kB of JSON each) and passed 24 GB, past a 16 GB CI runner.
 from __future__ import annotations
 
 import dataclasses
+import inspect
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -45,8 +47,37 @@ def test_a_slim_record_gives_the_same_product(record: dict, url_type: UrlType) -
 def test_a_slim_record_is_a_fraction_of_the_full_one(record: dict) -> None:
     slim = slim_umm_item(record)
 
-    assert len(json.dumps(slim)) < len(json.dumps(record)) / 4
+    assert len(json.dumps(slim)) < len(json.dumps(record)) / 8
     assert len(slim["umm"]["RelatedUrls"]) <= 4
+
+
+def test_the_parser_reads_no_attribute_the_slim_record_drops() -> None:
+    source = inspect.getsource(NISARProduct.extract_attributes_from_metadata)
+    compared = set(re.findall(r'name == "([A-Z_]+)"', source))
+
+    assert compared == set(NISARProduct.ATTRIBUTE_NAMES)
+
+
+@pytest.mark.parametrize("record", RECORDS, ids=["gslc", "gunw"])
+def test_the_cmr_flags_survive(record: dict) -> None:
+    # catalog_flags (scripts/collect_granule_qa.py) reads these three.
+    def flags(item: dict) -> dict:
+        wanted = {"JOINT_OBSERVATION", "FULL_FRAME", "ORBIT_TYPE"}
+        return {
+            a["Name"]: a["Values"]
+            for a in item["umm"]["AdditionalAttributes"]
+            if a["Name"] in wanted
+        }
+
+    assert len(flags(record)) == 3
+    assert flags(slim_umm_item(record)) == flags(record)
+
+
+@pytest.mark.parametrize("record", RECORDS, ids=["gslc", "gunw"])
+def test_only_the_crid_identifier_is_kept(record: dict) -> None:
+    (crid,) = slim_umm_item(record)["umm"]["DataGranule"]["Identifiers"]
+
+    assert crid == {"Identifier": "P05036", "IdentifierType": "CRID"}
 
 
 def test_pages_are_slimmed_as_they_arrive(fake_cmr) -> None:

@@ -132,6 +132,17 @@ class NISARProduct:
                 return (min(lons), min(lats), max(lons), max(lats))
         return None
 
+    #: The ``AdditionalAttributes`` :meth:`extract_attributes_from_metadata` reads.
+    ATTRIBUTE_NAMES: ClassVar[Tuple[str, ...]] = (
+        "TRACK_NUMBER",
+        "FRAME_NUMBER",
+        "ASCENDING_DESCENDING",
+        "CYCLE_NUMBER",
+        "POLARIZATION",
+        "FULL_FRAME",
+        "JOINT_OBSERVATION",
+    )
+
     @staticmethod
     def extract_attributes_from_metadata(umm: Dict[str, Any]) -> Dict[str, Any]:
         """Return track/frame/direction/cycle/pol/full_frame/joint_observation/crid.
