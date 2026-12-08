@@ -640,8 +640,9 @@ def search_nisar_products(
         URL type: "https" or "s3".
     provider : str
         Data provider (default: "ASF").
-    short_name : Optional[str]
-        CMR short name. If None, determined from product_type.
+    short_name : str or list of str, optional
+        CMR short name(s). If None, the PROVISIONAL and VALIDATED collections
+        of ``product_type`` (``NISARCollection.*_SEARCH_SHORT_NAMES``).
     max_results : Optional[int]
         Cap on the number of returned products. ``None`` (the default) or a
         value <= 0 returns the whole matching archive. The cap is applied
@@ -665,14 +666,13 @@ def search_nisar_products(
     if isinstance(product_type, str):
         product_type = ProductType(product_type.upper())
 
-    # Default to the PROVISIONAL collection for the product type. Pass
-    # ``NISARCollection.GSLC_SHORT_NAMES`` to also search BETA -- CMR ORs
-    # multiple ``short_name`` values into a single search.
+    # Default to the PROVISIONAL and VALIDATED collections for the product
+    # type. Pass ``NISARCollection.GSLC_SHORT_NAMES`` to also search BETA.
     if short_name is None:
-        short_name = (
-            NISARCollection.GSLC_PROVISIONAL_V1_SHORT_NAME
+        short_name = list(
+            NISARCollection.GSLC_SEARCH_SHORT_NAMES
             if product_type == ProductType.GSLC
-            else NISARCollection.GUNW_PROVISIONAL_V1_SHORT_NAME
+            else NISARCollection.GUNW_SEARCH_SHORT_NAMES
         )
 
     params = _build_search_params(
