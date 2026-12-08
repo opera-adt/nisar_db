@@ -19,7 +19,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
 import pandas as pd
 import requests
@@ -101,13 +101,22 @@ def _request(method: str, url: str, **kwargs: Any) -> requests.Response:
     raise AssertionError("unreachable: the last attempt returns or raises")
 
 
+Slim = Callable[[Dict[str, Any]], Dict[str, Any]]
+
+
 def _fetch_page(
-    url: str, params: Dict[str, Any], page_num: int
+    url: str, params: Dict[str, Any], page_num: int, slim: Optional[Slim] = None
 ) -> List[Dict[str, Any]]:
     """Fetch a single page of CMR results."""
     response = _request("get", url, params={**params, "page_num": page_num})
     response.raise_for_status()
-    return _extract_items(response.json())
+    return _slim_items(_extract_items(response.json()), slim)
+
+
+def _slim_items(
+    items: List[Dict[str, Any]], slim: Optional[Slim]
+) -> List[Dict[str, Any]]:
+    return items if slim is None else [slim(item) for item in items]
 
 
 def fetch_cmr_pages(
@@ -115,6 +124,7 @@ def fetch_cmr_pages(
     params: Dict[str, Any],
     max_workers: int = 1,
     rate_limit_delay: float = 0.5,
+    slim: Optional[Slim] = None,
 ) -> List[Dict[str, Any]]:
     """Fetch all pages from CMR search API.
 
@@ -130,6 +140,9 @@ def fetch_cmr_pages(
     rate_limit_delay : float
         Delay in seconds between page requests to respect rate limits.
         Default is 0.5 seconds.
+    slim : callable, optional
+        Applied to each item as its page arrives, so a whole-archive walk
+        holds only what the caller keeps rather than every full record.
 
     Returns
     -------
@@ -149,7 +162,7 @@ def fetch_cmr_pages(
     response = _request("get", url, params={**params, "page_num": 1})
     response.raise_for_status()
 
-    first_page_items = _extract_items(response.json())
+    first_page_items = _slim_items(_extract_items(response.json()), slim)
     total_hits = _extract_total_hits(response)
     if not total_hits:
         # No count reported: the first short page is the only end-of-results signal.
@@ -177,7 +190,7 @@ def fetch_cmr_pages(
             if rate_limit_delay > 0:
                 time.sleep(rate_limit_delay)
 
-            all_items.extend(_fetch_page(url, params, page_num))
+            all_items.extend(_fetch_page(url, params, page_num, slim))
         _warn_if_short(len(all_items), total_hits)
         return all_items
 
@@ -186,7 +199,7 @@ def fetch_cmr_pages(
         logger.debug(f"Fetching page {page_num}/{total_pages} in parallel")
         if rate_limit_delay > 0:
             time.sleep(rate_limit_delay * ((page_num - 2) % max_workers))
-        return _fetch_page(url, params, page_num)
+        return _fetch_page(url, params, page_num, slim)
 
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
         futures = [executor.submit(fetch_page, page_num) for page_num in remaining]
@@ -356,6 +369,49 @@ def recover_umm_items(
     return [found[cid] for cid in ids if cid in found]
 
 
+#: The UMM-G fields :meth:`NISARProduct.from_cmr_item` reads.
+_UMM_KEPT = ("GranuleUR", "TemporalExtent", "SpatialExtent", "AdditionalAttributes")
+
+
+def slim_umm_item(item: Dict[str, Any]) -> Dict[str, Any]:
+    """Keep only the parts of a UMM-JSON item a :class:`NISARProduct` reads.
+
+    A NISAR record is ~31 kB of JSON, ~70% of it ``RelatedUrls`` (47 links:
+    every browse PNG, KML, QA file and log, over HTTPS and S3). Kept: the
+    concept id, the fields in ``_UMM_KEPT``, the CRID identifiers and the
+    links :meth:`NISARProduct.extract_urls_from_metadata` picks.
+
+    >>> item = {"meta": {"concept-id": "G1-ASF", "revision-id": 3},
+    ...         "umm": {"GranuleUR": "g", "Platforms": [{}],
+    ...                 "RelatedUrls": [{"URL": "s3://b/g.h5",
+    ...                                  "Type": "GET DATA VIA DIRECT ACCESS"},
+    ...                                 {"URL": "s3://b/g.kml",
+    ...                                  "Type": "EXTENDED METADATA"}]}}
+    >>> slim = slim_umm_item(item)
+    >>> slim["meta"], sorted(slim["umm"])
+    ({'concept-id': 'G1-ASF'}, ['GranuleUR', 'RelatedUrls'])
+    >>> [link["URL"] for link in slim["umm"]["RelatedUrls"]]
+    ['s3://b/g.h5']
+    """
+    umm = item.get("umm", {})
+    picked = set(NISARProduct.extract_urls_from_metadata(umm).values())
+    slim: Dict[str, Any] = {k: umm[k] for k in _UMM_KEPT if k in umm}
+    identifiers = (umm.get("DataGranule") or {}).get("Identifiers")
+    if identifiers:
+        slim["DataGranule"] = {"Identifiers": identifiers}
+    links = umm.get("RelatedUrls") or []
+    slim["RelatedUrls"] = [
+        {"URL": link["URL"], "Type": link.get("Type", "")}
+        for link in links
+        if link.get("URL") in picked
+    ]
+    return {"meta": {"concept-id": _concept_id(item)}, "umm": slim}
+
+
+def _slim_atom_entry(entry: Dict[str, Any]) -> Dict[str, Any]:
+    return {"id": _concept_id(entry), "title": entry.get("title", "")}
+
+
 def fetch_umm_granules(
     params: Dict[str, Any],
     max_workers: int = 4,
@@ -386,9 +442,10 @@ def fetch_umm_granules(
     Returns
     -------
     list of dict
-        One UMM-JSON item per granule name. When CMR lists a name under several
-        concept ids, the most recently ingested one (highest concept id) is
-        kept and the duplicates go to ``report``.
+        One UMM-JSON item per granule name, cut down by :func:`slim_umm_item`.
+        When CMR lists a name under several concept ids, the most recently
+        ingested one (highest concept id) is kept and the duplicates go to
+        ``report``.
 
     """
     items, listed = (
@@ -398,9 +455,13 @@ def fetch_umm_granules(
                 params,
                 max_workers=max_workers,
                 rate_limit_delay=rate_limit_delay,
+                slim=slim,
             )
         )
-        for url in (_UMM_SEARCH_URL, _JSON_SEARCH_URL)
+        for url, slim in (
+            (_UMM_SEARCH_URL, slim_umm_item),
+            (_JSON_SEARCH_URL, _slim_atom_entry),
+        )
     )
     names = {cid: entry.get("title", "") for cid, entry in listed.items()}
     wrong = [
@@ -426,9 +487,8 @@ def fetch_umm_granules(
             len(missing),
             len(names),
         )
-        items.update(
-            _by_concept_id(recover_umm_items(missing, max_workers, expected=names))
-        )
+        recovered = recover_umm_items(missing, max_workers, expected=names)
+        items.update(_by_concept_id([slim_umm_item(item) for item in recovered]))
     unrecovered = [cid for cid in missing if cid not in items]
     duplicates, unique = _one_per_name(items)
     if duplicates:
