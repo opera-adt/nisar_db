@@ -1,0 +1,2364 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Frame database and product-catalog generation for OPERA DISP-NISAR. Mirrors the burst_db workflow used for Sentinel-1 (DISP-S1).">
+      
+      
+      
+        <link rel="canonical" href="https://opera-adt.github.io/nisar_db/background/nisar-product-metadata.html">
+      
+      
+        <link rel="prev" href="cmr-umm-json-drops.html">
+      
+      
+        <link rel="next" href="viewer-metadata-candidates.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>NISAR product metadata - OPERA NISAR-DB</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/opera.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#background-nisar-product-metadata" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="OPERA NISAR-DB" class="md-header__button md-logo" aria-label="OPERA NISAR-DB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OPERA NISAR-DB
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              NISAR product metadata
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/opera-adt/nisar_db" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    opera-adt/nisar_db
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="OPERA NISAR-DB" class="md-nav__button md-logo" aria-label="OPERA NISAR-DB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    OPERA NISAR-DB
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/opera-adt/nisar_db" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    opera-adt/nisar_db
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Background
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Background
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="consistent-mode.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consistent mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="blackout-dates.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blackout dates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="reference-dates.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference (reset) dates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="processing-modes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing modes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cmr-umm-json-drops.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CMR UMM-JSON drops
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NISAR product metadata
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="nisar-product-metadata.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NISAR product metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#collections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collections
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-source-has-which-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which source has which value
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Which source has which value">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#things-that-disagree-or-look-like-they-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Things that disagree, or look like they do
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File names
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cmr-records-umm-g" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CMR records (UMM-G)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CMR records (UMM-G)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#additional-attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Additional attributes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-listed-in-relatedurls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files listed in RelatedUrls
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#qa-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        QA files
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="QA files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_qa_summarycsv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        _QA_SUMMARY.csv
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_qa_statsh5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        _QA_STATS.h5
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nasa-stac-catalog-cmr-stac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NASA STAC catalog (CMR-STAC)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-nisar_db-uses-these" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How nisar_db uses these
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="viewer-metadata-candidates.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metadata for the viewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Product layouts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Product layouts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../products/rslc.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RSLC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../products/gslc.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GSLC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../products/gunw.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GUNW
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../products/goff.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GOFF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/consistent-mode-database.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build a consistent-mode database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/snow-analysis.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Derive blackout dates from snow cover
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frame viewer
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Frame viewer
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../frame-viewer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frame viewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-sources.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewer data sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP server (AI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://www.jpl.nasa.gov/go/opera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OPERA project ↗
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#collections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collections
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-source-has-which-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which source has which value
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Which source has which value">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#things-that-disagree-or-look-like-they-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Things that disagree, or look like they do
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File names
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cmr-records-umm-g" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CMR records (UMM-G)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CMR records (UMM-G)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#additional-attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Additional attributes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-listed-in-relatedurls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files listed in RelatedUrls
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#qa-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        QA files
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="QA files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_qa_summarycsv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        _QA_SUMMARY.csv
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_qa_statsh5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        _QA_STATS.h5
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nasa-stac-catalog-cmr-stac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NASA STAC catalog (CMR-STAC)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-nisar_db-uses-these" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How nisar_db uses these
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="background-nisar-product-metadata">Background: NISAR product metadata<a class="headerlink" href="#background-nisar-product-metadata" title="Permanent link">&para;</a></h1>
+<p>Where each value about a NISAR RSLC, GSLC, GUNW or GOFF granule can be found:
+the file name, the CMR record, the QA files, and NASA's STAC catalog.</p>
+<p>Everything below was checked on 2026-10-21 against 20 recent granules of each
+<code>PROVISIONAL_V1</code> collection (composite release <code>P05023</code>, product version
+<code>1.0.11</code>), one <code>_QA_STATS.h5</code> and <code>_QA_SUMMARY.csv</code> per product, and the
+naming convention document JPL D-102255 Rev C (2025-10-19). Fields can change
+with a new composite release, so recheck when the CRID changes.</p>
+<p>The datasets inside each product file, with their shapes, types, units and
+descriptions, are listed per product: <a href="../products/rslc.html">RSLC</a>,
+<a href="../products/gslc.html">GSLC</a>, <a href="../products/gunw.html">GUNW</a> and
+<a href="../products/goff.html">GOFF</a>.</p>
+<h2 id="collections">Collections<a class="headerlink" href="#collections" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>What it is</th>
+<th>CMR short name</th>
+<th>CMR concept id</th>
+<th>CMR-STAC collection</th>
+<th>Granules (2026-10-21)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RSLC</td>
+<td>L1 range-Doppler single look complex</td>
+<td><code>NISAR_L1_RSLC_PROVISIONAL_V1</code></td>
+<td><code>C2853145197-ASF</code></td>
+<td><code>NISAR_L1_RSLC_PROVISIONAL_V1_1</code></td>
+<td>162,834</td>
+</tr>
+<tr>
+<td>GSLC</td>
+<td>L2 geocoded single look complex</td>
+<td><code>NISAR_L2_GSLC_PROVISIONAL_V1</code></td>
+<td><code>C2854332392-ASF</code></td>
+<td><code>NISAR_L2_GSLC_PROVISIONAL_V1_1</code></td>
+<td>160,370</td>
+</tr>
+<tr>
+<td>GUNW</td>
+<td>L2 geocoded unwrapped interferogram</td>
+<td><code>NISAR_L2_GUNW_PROVISIONAL_V1</code></td>
+<td><code>C2854335566-ASF</code></td>
+<td><code>NISAR_L2_GUNW_PROVISIONAL_V1_1</code></td>
+<td>92,770</td>
+</tr>
+<tr>
+<td>GOFF</td>
+<td>L2 geocoded pixel offsets</td>
+<td><code>NISAR_L2_GOFF_PROVISIONAL_V1</code></td>
+<td><code>C2854341702-ASF</code></td>
+<td><code>NISAR_L2_GOFF_PROVISIONAL_V1_1</code></td>
+<td>27,435</td>
+</tr>
+</tbody>
+</table>
+<p>Each product also has a <code>BETA_V1</code> collection, such as <code>NISAR_L2_GUNW_BETA_V1</code>, which was not checked here.</p>
+<h2 id="which-source-has-which-value">Which source has which value<a class="headerlink" href="#which-source-has-which-value" title="Permanent link">&para;</a></h2>
+<p><code>F</code> = file name, <code>C</code> = CMR <code>AdditionalAttributes</code> (or another UMM-G field
+where named), <code>Q</code> = <code>QA_STATS.h5</code> group <code>science/LSAR/identification</code>,
+<code>S</code> = CMR-STAC item properties. A dash means the source does not carry it.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>File name</th>
+<th>CMR</th>
+<th>QA identification</th>
+<th>STAC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product type</td>
+<td><code>PROD</code></td>
+<td><code>PRODUCT_TYPE</code>, <code>PRODUCT_TYPE_DESC</code></td>
+<td><code>productType</code></td>
+<td>collection id</td>
+</tr>
+<tr>
+<td>Processing level</td>
+<td><code>L</code></td>
+<td><code>PROCESSING_LEVEL</code></td>
+<td><code>productLevel</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Processing type (production, urgent, on-demand)</td>
+<td><code>PT</code></td>
+<td><code>PRODUCTION_PIPELINE</code></td>
+<td><code>processingType</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Cycle</td>
+<td><code>CYL</code>, plus <code>SCY</code> for pairs</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Track (relative orbit)</td>
+<td><code>REL</code></td>
+<td><code>TRACK_NUMBER</code></td>
+<td><code>trackNumber</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Frame</td>
+<td><code>FRM</code></td>
+<td><code>FRAME_NUMBER</code></td>
+<td><code>frameNumber</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Track-direction-frame stack</td>
+<td>from <code>REL_P_FRM</code></td>
+<td><code>STACK_ID</code></td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Pass direction</td>
+<td><code>P</code></td>
+<td><code>ASCENDING_DESCENDING</code></td>
+<td><code>orbitPassDirection</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Absolute orbit number</td>
+<td>–</td>
+<td>UMM <code>OrbitCalculatedSpatialDomains</code></td>
+<td><code>absoluteOrbitNumber</code>, or <code>reference</code>/<code>secondary…</code> for pairs</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Frequencies present</td>
+<td><code>MODE</code> (<code>00</code> = band missing)</td>
+<td><code>FREQUENCIES</code></td>
+<td><code>listOfFrequencies</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Range bandwidth (MHz)</td>
+<td><code>MODE</code></td>
+<td><code>FREQUENCY_{A,B}_RANGE_BANDWIDTH</code>, <code>RANGE_BANDWIDTH_CONCAT</code></td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Polarizations</td>
+<td><code>POLE</code> (2 × 2 chars) or <code>PO</code> (2 chars, pairs)</td>
+<td><code>FREQUENCY_{A,B}_POLARIZATION</code>, <code>…_POLARIZATION_CONCAT</code></td>
+<td>– (QA data: <code>listOfPolarizations</code> per frequency)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Single or mixed mode</td>
+<td><code>S</code> (single-acquisition products)</td>
+<td>–</td>
+<td><code>isMixedMode</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Start and end time</td>
+<td><code>StartDateTime</code>, <code>EndDateTime</code> (to the second)</td>
+<td>UMM <code>TemporalExtent</code></td>
+<td><code>zeroDopplerStartTime</code>, <code>zeroDopplerEndTime</code> (to the ns)</td>
+<td><code>start_datetime</code>, <code>end_datetime</code></td>
+</tr>
+<tr>
+<td>Reference and secondary times (pairs)</td>
+<td><code>Ref…</code>, <code>Sec…DateTime</code></td>
+<td><code>REFERENCE_</code> / <code>SECONDARY_ZERO_DOPPLER_{START,END}_TIME</code></td>
+<td><code>reference…</code> / <code>secondary…ZeroDopplerStartTime</code></td>
+<td>only the span</td>
+</tr>
+<tr>
+<td>Composite release (CRID)</td>
+<td><code>CRID</code></td>
+<td>UMM <code>DataGranule.Identifiers</code> (<code>CRID</code>)</td>
+<td><code>compositeReleaseId</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Orbit and pointing accuracy</td>
+<td><code>A</code></td>
+<td><code>ORBIT_TYPE</code> (orbit only, see below)</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Full or partial frame</td>
+<td><code>C</code></td>
+<td><code>FULL_FRAME</code></td>
+<td><code>isFullFrame</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Joint observation</td>
+<td>–</td>
+<td><code>JOINT_OBSERVATION</code></td>
+<td><code>isJointObservation</code>, or <code>reference</code>/<code>secondaryIsJointObservation</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Dithered</td>
+<td>–</td>
+<td>–</td>
+<td><code>isDithered</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Urgent observation</td>
+<td><code>PT</code> = <code>UR</code></td>
+<td>–</td>
+<td><code>isUrgentObservation</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Processing center</td>
+<td><code>LOC</code></td>
+<td><code>PROCESSING_CENTER</code></td>
+<td><code>processingCenter</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Product counter</td>
+<td><code>CTR</code></td>
+<td>UMM <code>DataGranule.Identifiers</code> (<code>ProductCounter</code>)</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Product version</td>
+<td>–</td>
+<td><code>PRODUCT_VERSION</code></td>
+<td><code>productVersion</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Software (ISCE3) version</td>
+<td>–</td>
+<td>UMM <code>DataGranule.Identifiers</code> (<code>SASVersionId</code>)</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>PGE name and version</td>
+<td>–</td>
+<td>UMM <code>PGEVersionClass</code></td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Input granules</td>
+<td>–</td>
+<td>UMM <code>InputGranules</code> (L0 RRSD for RSLC, RSLCs for L2)</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>RSLC input radar configuration</td>
+<td>–</td>
+<td><code>INPUT_RCID</code> (RSLC only)</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Planned datatake and observation ids</td>
+<td>–</td>
+<td>–</td>
+<td><code>plannedDatatakeId</code>, <code>plannedObservationId</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Footprint</td>
+<td>–</td>
+<td>UMM <code>SpatialExtent</code> (polygon, plus land/ocean localities)</td>
+<td><code>boundingPolygon</code> (WKT)</td>
+<td>item geometry</td>
+</tr>
+<tr>
+<td>File size and MD5</td>
+<td>–</td>
+<td>UMM <code>DataGranule.ArchiveAndDistributionInformation</code></td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Product DOI</td>
+<td>–</td>
+<td>–</td>
+<td><code>productDoi</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Static layers location (L2)</td>
+<td>–</td>
+<td>–</td>
+<td><code>staticLayersDataAccess</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Look direction</td>
+<td>–</td>
+<td>UMM <code>Platforms</code> (<code>LookDirection</code>)</td>
+<td><code>lookDirection</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Input data exception</td>
+<td>–</td>
+<td>–</td>
+<td><code>hasInputDataException</code>, or <code>reference</code>/<code>secondary…</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>RFI likelihood</td>
+<td>–</td>
+<td>–</td>
+<td>– (QA data: <code>RFI/data/…/rfiLikelihood</code>, RSLC and GSLC)</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<h3 id="things-that-disagree-or-look-like-they-do">Things that disagree, or look like they do<a class="headerlink" href="#things-that-disagree-or-look-like-they-do" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>The accuracy letter is not the orbit type.</strong> <code>ORBIT_TYPE</code> in CMR names the
+  orbit ephemeris only, for example <code>MOE</code>. The file name's <code>A</code> is the lower
+  fidelity of the orbit and the radar pointing, so a granule processed with
+  <code>MOE</code> and near-real-time pointing is named <code>N</code>. Every sampled granule had
+  <code>ORBIT_TYPE = MOE</code> and <code>A = N</code>.</li>
+<li><strong>RSLC's identification group uses short codes, while L2 uses words.</strong> RSLC
+  has <code>processingType = PR</code> and <code>processingCenter = J</code>. GSLC, GUNW and GOFF
+  have <code>Nominal</code> and <code>JPL</code>.</li>
+<li><strong>Pair products have no top-level <code>isJointObservation</code>.</strong> GUNW and GOFF
+  carry <code>referenceIsJointObservation</code> and <code>secondaryIsJointObservation</code>. CMR's
+  single <code>JOINT_OBSERVATION</code> is the only combined value.</li>
+<li><strong>nisar_db's file name parser uses its own field names.</strong> In
+  <code>nisar_db.filenames</code>, <code>instrument</code> holds <code>IL</code> (for example <code>L2</code>), <code>source</code>
+  holds <code>S</code>, <code>orbits</code> holds <code>A</code>, <code>location</code> holds <code>LOC</code> and <code>version</code> holds
+  <code>CTR</code>.</li>
+</ul>
+<h2 id="file-names">File names<a class="headerlink" href="#file-names" title="Permanent link">&para;</a></h2>
+<p>From JPL D-102255 Rev C.</p>
+<p>Single-acquisition products (RSLC, GSLC):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>NISAR_IL_PT_PROD_CYL_REL_P_FRM_MODE_POLE_S_StartDateTime_EndDateTime_CRID_A_C_LOC_CTR.h5
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>NISAR_L2_PR_GSLC_033_118_A_010_0005_NADV_A_20261020T085338_20261020T085345_P05023_N_P_J_001.h5
+</code></pre></div>
+<p>Pair products (GUNW, GOFF):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>NISAR_IL_PT_PROD_CYL_REL_P_FRM_SCY_MODE_PO_RefStart_RefEnd_SecStart_SecEnd_CRID_A_C_LOC_CTR.h5
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>NISAR_L2_PR_GUNW_032_117_D_105_033_4000_SH_20261008T080800_20261008T080807_20261020T080800_20261020T080807_P05023_N_P_J_001.h5
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Length</th>
+<th>Meaning and values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NISAR</code></td>
+<td>5</td>
+<td>mission</td>
+</tr>
+<tr>
+<td><code>IL</code></td>
+<td>2</td>
+<td>instrument (<code>L</code> = L-SAR, <code>S</code> = S-SAR) and level (<code>1</code>, <code>2</code>)</td>
+</tr>
+<tr>
+<td><code>PT</code></td>
+<td>2</td>
+<td>processing type: <code>PR</code> production, <code>UR</code> urgent response, <code>OD</code> science on-demand</td>
+</tr>
+<tr>
+<td><code>PROD</code></td>
+<td>4</td>
+<td><code>RSLC</code>, <code>GSLC</code>, <code>GUNW</code>, <code>GOFF</code> (also <code>GCOV</code>, <code>RIFG</code>, <code>RUNW</code>, <code>ROFF</code>, <code>SME2</code>)</td>
+</tr>
+<tr>
+<td><code>CYL</code></td>
+<td>3</td>
+<td>12-day repeat cycle, from <code>001</code>; for pairs, the reference cycle</td>
+</tr>
+<tr>
+<td><code>REL</code></td>
+<td>3</td>
+<td>relative orbit (track), <code>001</code>–<code>173</code></td>
+</tr>
+<tr>
+<td><code>P</code></td>
+<td>1</td>
+<td><code>A</code> ascending, <code>D</code> descending</td>
+</tr>
+<tr>
+<td><code>FRM</code></td>
+<td>3</td>
+<td>track frame, <code>001</code>–<code>176</code>; frames are about 240 × 240 km</td>
+</tr>
+<tr>
+<td><code>SCY</code></td>
+<td>3</td>
+<td>pairs only: the secondary cycle</td>
+</tr>
+<tr>
+<td><code>MODE</code></td>
+<td>4</td>
+<td>range bandwidth of frequency A then B, two digits each: <code>40</code>, <code>20</code>, <code>77</code>, <code>05</code>, or <code>00</code> when the band is missing (<code>4005</code> = 40 + 5 MHz, <code>0005</code> = only B at 5 MHz)</td>
+</tr>
+<tr>
+<td><code>POLE</code></td>
+<td>4</td>
+<td>single-acquisition products: two characters per frequency, A then B. <code>SH</code> = HH, <code>SV</code> = VV, <code>DH</code> = HH/HV, <code>DV</code> = VV/VH, <code>CL</code> / <code>CR</code> = compact, <code>QP</code> = quad, <code>NA</code> = band missing, <code>XX</code> = off-nominal (read the metadata). <code>NADV</code> = no A, dual-pol V on B</td>
+</tr>
+<tr>
+<td><code>PO</code></td>
+<td>2</td>
+<td>pairs: one code for the processed frequency, from the same list plus <code>QH</code>, <code>QV</code> (quasi-quad) and <code>QD</code> (HH/VV quasi-dual)</td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td>1</td>
+<td>single-acquisition products: <code>A</code> single mode, <code>M</code> mixed mode</td>
+</tr>
+<tr>
+<td>date-times</td>
+<td>15 each</td>
+<td><code>YYYYMMDDTHHMMSS</code>, UTC, zero-Doppler</td>
+</tr>
+<tr>
+<td><code>CRID</code></td>
+<td>6</td>
+<td>composite release <code>EMMmmp</code>: environment (<code>P</code> production, <code>R</code> reprocessing, <code>S</code> science on-demand, <code>D</code>, <code>T</code>, <code>A</code>), major, minor and patch release</td>
+</tr>
+<tr>
+<td><code>A</code></td>
+<td>1</td>
+<td>orbit and pointing accuracy, the lower of the two: <code>P</code> precise, <code>M</code> medium, <code>N</code> near-real-time, <code>F</code> forecast, <code>X</code> special request</td>
+</tr>
+<tr>
+<td><code>C</code></td>
+<td>1</td>
+<td>coverage: <code>F</code> full (at least 75 % of the frame), <code>P</code> partial</td>
+</tr>
+<tr>
+<td><code>LOC</code></td>
+<td>1</td>
+<td>processing location: <code>J</code> JPL (<code>I</code> recommended for ISRO)</td>
+</tr>
+<tr>
+<td><code>CTR</code></td>
+<td>3</td>
+<td>product counter: <code>001</code>, raised when the same granule is regenerated under the same CRID</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cmr-records-umm-g">CMR records (UMM-G)<a class="headerlink" href="#cmr-records-umm-g" title="Permanent link">&para;</a></h2>
+<p>Every sampled record of all four products has the same top-level fields:
+<code>GranuleUR</code> (the file name without <code>.h5</code>), <code>CollectionReference</code>,
+<code>TemporalExtent</code>, <code>SpatialExtent</code>, <code>OrbitCalculatedSpatialDomains</code>,
+<code>Platforms</code>, <code>PGEVersionClass</code>, <code>InputGranules</code>, <code>DataGranule</code>,
+<code>ProviderDates</code>, <code>RelatedUrls</code>, <code>AdditionalAttributes</code> and
+<code>MetadataSpecification</code> (UMM-G 1.6.6).</p>
+<h3 id="additional-attributes">Additional attributes<a class="headerlink" href="#additional-attributes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>RSLC</th>
+<th>GSLC</th>
+<th>GUNW</th>
+<th>GOFF</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PRODUCT_TYPE</code>, <code>PRODUCT_TYPE_DESC</code></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td><code>GUNW</code>, <code>Geocoded Unwrapped Interferogram</code></td>
+</tr>
+<tr>
+<td><code>PROCESSING_LEVEL</code></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td><code>L2</code></td>
+</tr>
+<tr>
+<td><code>PRODUCTION_PIPELINE</code></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td><code>PR</code></td>
+</tr>
+<tr>
+<td><code>PROCESSING_CENTER</code></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td><code>JPL</code></td>
+</tr>
+<tr>
+<td><code>PRODUCT_VERSION</code></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td><code>1.0.11</code></td>
+</tr>
+<tr>
+<td><code>TRACK_NUMBER</code>, <code>FRAME_NUMBER</code></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td><code>117</code>, <code>105</code></td>
+</tr>
+<tr>
+<td><code>ASCENDING_DESCENDING</code></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td><code>DESCENDING</code></td>
+</tr>
+<tr>
+<td><code>STACK_ID</code></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td><code>116_A_015</code></td>
+</tr>
+<tr>
+<td><code>FREQUENCIES</code></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td><code>A</code>; RSLC and GSLC also <code>B</code></td>
+</tr>
+<tr>
+<td><code>FREQUENCY_A_POLARIZATION</code>, <code>…_CONCAT</code></td>
+<td>when A exists</td>
+<td>when A exists</td>
+<td>✓</td>
+<td>✓</td>
+<td><code>HH</code>, <code>HH+HV</code></td>
+</tr>
+<tr>
+<td><code>FREQUENCY_A_RANGE_BANDWIDTH</code></td>
+<td>when A exists</td>
+<td>when A exists</td>
+<td>✓</td>
+<td>✓</td>
+<td><code>20</code>, <code>40</code>, <code>77</code></td>
+</tr>
+<tr>
+<td><code>FREQUENCY_B_POLARIZATION</code>, <code>…_CONCAT</code>, <code>…_RANGE_BANDWIDTH</code></td>
+<td>✓</td>
+<td>✓</td>
+<td>–</td>
+<td>–</td>
+<td><code>VV+VH</code>, <code>5</code></td>
+</tr>
+<tr>
+<td><code>RANGE_BANDWIDTH_CONCAT</code></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td><code>40+5</code></td>
+</tr>
+<tr>
+<td><code>FULL_FRAME</code></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td><code>TRUE</code></td>
+</tr>
+<tr>
+<td><code>JOINT_OBSERVATION</code></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td><code>FALSE</code></td>
+</tr>
+<tr>
+<td><code>ORBIT_TYPE</code></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td><code>MOE</code></td>
+</tr>
+<tr>
+<td><code>INPUT_RCID</code></td>
+<td>✓</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td><code>156</code></td>
+</tr>
+<tr>
+<td><code>REFERENCE_</code> / <code>SECONDARY_ZERO_DOPPLER_{START,END}_TIME</code></td>
+<td>–</td>
+<td>–</td>
+<td>✓</td>
+<td>✓</td>
+<td><code>2026-10-08T05:36:39.000000Z</code></td>
+</tr>
+</tbody>
+</table>
+<p>All values are strings, booleans included.</p>
+<h3 id="files-listed-in-relatedurls">Files listed in <code>RelatedUrls</code><a class="headerlink" href="#files-listed-in-relatedurls" title="Permanent link">&para;</a></h3>
+<p>Each file is listed twice, once over HTTPS and once as an <code>s3://</code> path for
+in-region direct access. Login needed means an Earthdata login.</p>
+<table>
+<thead>
+<tr>
+<th>File (suffix after the granule name)</th>
+<th><code>Type</code></th>
+<th>Login needed</th>
+<th>Products</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.h5</code></td>
+<td><code>GET DATA</code></td>
+<td>yes</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>_QA_STATS.h5</code>, <code>_QA_REPORT.pdf</code>, <code>_QA_SUMMARY.csv</code></td>
+<td><code>VIEW RELATED INFORMATION</code> / <code>PRODUCT QUALITY ASSESSMENT</code></td>
+<td>yes</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>_LATLON.png</code>, <code>_LATLON_thumbnail.png</code>, <code>_NATIVE.png</code></td>
+<td><code>GET RELATED VISUALIZATION</code></td>
+<td>no</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>_NATIVE_{A,B}_{pol}.png</code></td>
+<td><code>GET RELATED VISUALIZATION</code></td>
+<td>no</td>
+<td>RSLC, GSLC</td>
+</tr>
+<tr>
+<td><code>_LATLON.kml</code>, <code>_NATIVE.kml</code>, <code>_NATIVE_{A,B}_{pol}.kml</code></td>
+<td><code>EXTENDED METADATA</code></td>
+<td>yes</td>
+<td>all; per-polarization KMLs for RSLC and GSLC</td>
+</tr>
+<tr>
+<td><code>.met.json</code>, <code>.dataset.json</code>, <code>.context.json</code>, <code>.h5.iso.xml</code>, <code>.h5.log</code>, <code>.rc.yaml</code></td>
+<td><code>EXTENDED METADATA</code></td>
+<td>yes</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>s3credentials</code> endpoint</td>
+<td><code>VIEW RELATED INFORMATION</code></td>
+<td>yes</td>
+<td>all</td>
+</tr>
+</tbody>
+</table>
+<p>The public <code>_LATLON.png</code> of a GUNW shows only the unwrapped phase. The other
+layers are drawn only in <code>_QA_REPORT.pdf</code>; see the viewer's QA helper.</p>
+<h2 id="qa-files">QA files<a class="headerlink" href="#qa-files" title="Permanent link">&para;</a></h2>
+<h3 id="_qa_summarycsv"><code>_QA_SUMMARY.csv</code><a class="headerlink" href="#_qa_summarycsv" title="Permanent link">&para;</a></h3>
+<p>Pass/fail checks, with the columns <code>Tool, Check, Result, Threshold, Actual,
+Notes</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>RSLC</th>
+<th>GSLC</th>
+<th>GUNW</th>
+<th>GOFF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Able to open input NISAR file?</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Coordinate grid metadata cubes are valid?</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Passes all <code>identification</code> group checks?</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>% Cumulative NaN and Inf and fill and near-zero pixels under threshold?</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>% NaN pixels under threshold?</td>
+<td>–</td>
+<td>–</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Calibration information LUTs are valid?</td>
+<td>✓</td>
+<td>✓</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>QA completed with no exceptions?</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_qa_statsh5"><code>_QA_STATS.h5</code><a class="headerlink" href="#_qa_statsh5" title="Permanent link">&para;</a></h3>
+<p>Small files: 76 kB (GSLC) to 940 kB (RSLC). The groups below are under
+<code>science/LSAR/</code>. <code>identification</code> holds the values in the table above. In the
+layer lists, <code>{f}</code> is <code>frequencyA</code> or <code>frequencyB</code> and <code>{pol}</code> is a
+polarization.</p>
+<p><strong>Statistics per layer.</strong> Every numeric layer carries <code>min_value</code>,
+<code>mean_value</code>, <code>max_value</code>, <code>sample_stddev</code>, <code>percentNan</code>, <code>percentInf</code>,
+<code>percentFill</code>, <code>percentNearZero</code>, <code>percentTotalInvalid</code>, and a 200-bin
+histogram (<code>histogramBins</code>, <code>histogramDensity</code>), with units.</p>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Layers in <code>QA/data</code></th>
+<th>Other groups</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RSLC</td>
+<td><code>{f}/{pol}</code>: min, mean, max and standard deviation of the real and imaginary parts, backscatter and phase histograms, range power spectral density, azimuth power spectral density at near, mid and far range</td>
+<td><code>RFI/data/{f}/{pol}/rfiLikelihood</code>; <code>noiseEquivalentBackscatter/data/{f}/{pol}</code>; processing parameters of <code>absoluteRadiometricCalibration</code> and <code>pointTargetAnalyzer</code></td>
+</tr>
+<tr>
+<td>GSLC</td>
+<td><code>{f}/{pol}</code>: the same complex statistics and backscatter and phase histograms, without spectra</td>
+<td><code>RFI/data/{f}/{pol}/rfiLikelihood</code>; <code>pointTargetAnalyzer</code> processing parameters</td>
+</tr>
+<tr>
+<td>GUNW</td>
+<td><code>{f}/wrappedInterferogram/{pol}/</code>: <code>wrappedInterferogram</code>, <code>coherenceMagnitude</code>. <code>{f}/unwrappedInterferogram/{pol}/</code>: <code>unwrappedPhase</code>, <code>coherenceMagnitude</code>, <code>ionospherePhaseScreen</code>, <code>ionospherePhaseScreenUncertainty</code>, <code>connectedComponents</code>. <code>{f}/pixelOffsets/{pol}/</code>: <code>alongTrackOffset</code>, <code>slantRangeOffset</code>, <code>correlationSurfacePeak</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>GOFF</td>
+<td><code>{f}/pixelOffsets/{pol}/layer{n}/</code>: <code>alongTrackOffset</code>, <code>slantRangeOffset</code>, <code>correlationSurfacePeak</code>, <code>alongTrackOffsetVariance</code>, <code>slantRangeOffsetVariance</code>, <code>crossOffsetVariance</code> (one set per offset layer, three in the sample)</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>GUNW's <code>connectedComponents</code> replaces the usual statistics with
+<code>connectedComponentLabels</code>, <code>connectedComponentPercentages</code>,
+<code>numValidConnectedComponents</code>, <code>percentPixelsInLargestCC</code> and
+<code>percentPixelsWithNonZeroCC</code>.</p>
+<p>Every product also has <code>QA/processing</code>, which records the QA software version
+(<code>17.0.0</code> in the sample), its run time and its plotting settings, plus the
+<code>sourceData/runConfigurationContents</code> the product was made with.</p>
+<h2 id="nasa-stac-catalog-cmr-stac">NASA STAC catalog (CMR-STAC)<a class="headerlink" href="#nasa-stac-catalog-cmr-stac" title="Permanent link">&para;</a></h2>
+<p>CMR serves the same collections as a STAC API:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>https://cmr.earthdata.nasa.gov/stac/ASF                                   # catalog
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>https://cmr.earthdata.nasa.gov/stac/ASF/collections/NISAR_L2_GUNW_PROVISIONAL_V1_1/items
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>https://cmr.earthdata.nasa.gov/stac/ASF/search?collections=NISAR_L2_GUNW_PROVISIONAL_V1_1&amp;bbox=-125,32,-114,42&amp;datetime=2026-10-01T00:00:00Z/..
+</code></pre></div>
+<p><code>cloudstac</code> serves the same items for cloud-hosted collections:
+<code>https://cmr.earthdata.nasa.gov/cloudstac/ASF</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>What the NISAR items carry (2026-10-21)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Item id</td>
+<td>the granule name</td>
+</tr>
+<tr>
+<td>Properties</td>
+<td><code>datetime</code>, <code>start_datetime</code>, <code>end_datetime</code>, and the <code>storage</code> extension, which records the S3 bucket <code>sds-n-cumulus-prod-nisar-products</code> in <code>us-west-2</code></td>
+</tr>
+<tr>
+<td>Assets</td>
+<td><code>data</code> (<code>.h5</code>, HTTPS and S3), <code>browse</code> and <code>thumbnail</code> (<code>_NATIVE.png</code>, <code>_LATLON.png</code>, <code>_LATLON_thumbnail.png</code>), <code>metadata</code> (the CMR XML record). RSLC and GSLC also list the per-polarization browse PNGs</td>
+</tr>
+<tr>
+<td>Not in the items</td>
+<td>track, frame, direction, polarization, mode, CRID, orbit type, coverage and every other attribute above, the QA files, and the KMLs</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>STAC API core, item search, features, <code>fields</code>, <code>query</code>, <code>sort</code>, <code>context</code>, collection search; no <code>queryables</code> endpoint (404)</td>
+</tr>
+</tbody>
+</table>
+<p>So the STAC catalog finds granules by place, time and name, and hands back
+their file links. Attribute filters such as track, frame or polarization still
+need CMR's own search (<code>attribute[]=int,TRACK_NUMBER,117</code>) or the file name.</p>
+<p>When asked for granules by id, CMR-STAC returned 30 of 30 sampled GUNWs that
+CMR's UMM-JSON search never returns; see
+<a href="cmr-umm-json-drops.html">CMR UMM-JSON drops</a>. Whether a paged STAC search also
+returns them all was not tested.</p>
+<h2 id="how-nisar_db-uses-these">How nisar_db uses these<a class="headerlink" href="#how-nisar_db-uses-these" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Catalogs:</strong> the file name, through <code>nisar_db.filenames</code>.</li>
+<li><strong>Granule flags in the viewer:</strong> CMR <code>JOINT_OBSERVATION</code>, <code>FULL_FRAME</code> and
+  <code>ORBIT_TYPE</code>, plus <code>isMixedMode</code> and <code>isDithered</code> from <code>QA_STATS.h5</code>.</li>
+<li><strong>QA metrics in the viewer:</strong> statistics from <code>QA_STATS.h5</code>.</li>
+<li><strong>QA images:</strong> pulled out of <code>_QA_REPORT.pdf</code> by the QA helper. The helper
+  handles GSLC and GUNW only.</li>
+</ul>
+<p><a href="../data-sources.html">Viewer data sources</a> lists each flag and metric with its
+exact path.
+<a href="viewer-metadata-candidates.html">Metadata for the viewer</a> lists what could
+be added next.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Part of <a href="https://www.jpl.nasa.gov/go/opera/">OPERA</a> (Observational Products for End-Users from Remote Sensing Analysis), a project at NASA's Jet Propulsion Laboratory.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://www.jpl.nasa.gov/go/opera/" target="_blank" rel="noopener" title="OPERA project at JPL" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.9 17.39c-.26-.8-1.01-1.39-1.9-1.39h-1v-3a1 1 0 0 0-1-1H8v-2h2a1 1 0 0 0 1-1V7h2a2 2 0 0 0 2-2v-.41a7.984 7.984 0 0 1 2.9 12.8M11 19.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.22.21-1.79L9 15v1a2 2 0 0 0 2 2m1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/opera-adt" target="_blank" rel="noopener" title="OPERA on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.tracking", "content.code.copy", "content.code.annotate", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
