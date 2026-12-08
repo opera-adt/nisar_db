@@ -62,6 +62,8 @@ class NISARCollection:
 
 
 #: First CRID of the VALIDATED collections; every PROVISIONAL granule is older.
+#: Only production (``P``) CRIDs compare: PROVISIONAL also holds a few ``X``
+#: CRIDs (e.g. ``X05026``), which sort after every ``P`` one.
 VALIDATED_FIRST_CRID = "P05036"
 _CRID_PART = {"GSLC": 13, "GUNW": 15}
 
@@ -86,7 +88,8 @@ def is_validated(gid: str) -> bool:
     True
     """
     parts = gid.split("_")
-    return parts[_CRID_PART[parts[3]]] >= VALIDATED_FIRST_CRID
+    crid = parts[_CRID_PART[parts[3]]]
+    return crid[0] == VALIDATED_FIRST_CRID[0] and crid >= VALIDATED_FIRST_CRID
 
 
 def product_folder(gid: str) -> str:
