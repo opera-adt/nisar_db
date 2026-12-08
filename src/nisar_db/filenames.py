@@ -61,6 +61,45 @@ class NISARCollection:
     )
 
 
+#: First CRID of the VALIDATED collections; every PROVISIONAL granule is older.
+VALIDATED_FIRST_CRID = "P05036"
+_CRID_PART = {"GSLC": 13, "GUNW": 15}
+
+# ASF's folder for each product's files (``.../NISAR/<folder>/<gid>/`` and
+# ``.../BROWSE/<folder>/<gid>/``). PROVISIONAL and validated GSLC use the
+# collection short name; validated GUNW does not.
+_FOLDERS = {
+    ("GSLC", False): NISARCollection.GSLC_PROVISIONAL_V1_SHORT_NAME,
+    ("GSLC", True): NISARCollection.GSLC_VALIDATED_V1_SHORT_NAME,
+    ("GUNW", False): NISARCollection.GUNW_PROVISIONAL_V1_SHORT_NAME,
+    ("GUNW", True): "L2_L_GUNW",
+}
+
+
+def is_validated(gid: str) -> bool:
+    """Return whether a GSLC or GUNW granule is from a VALIDATED collection.
+
+    The granule name carries no maturity label, so it is read from the CRID.
+
+    >>> is_validated("NISAR_L2_PR_GSLC_001_062_A_019_2005_DHDH_A_20250927T114508"
+    ...              "_20250927T114542_P05036_P_F_J_001")
+    True
+    """
+    parts = gid.split("_")
+    return parts[_CRID_PART[parts[3]]] >= VALIDATED_FIRST_CRID
+
+
+def product_folder(gid: str) -> str:
+    """Return the folder ASF keeps a GSLC or GUNW granule's files in.
+
+    >>> product_folder("NISAR_L2_PR_GUNW_036_099_D_071_037_4000_SH_20261124T015038"
+    ...                "_20261124T015113_20261206T015039_20261206T015114"
+    ...                "_P05036_N_F_J_001")
+    'L2_L_GUNW'
+    """
+    return _FOLDERS[(gid.split("_")[3], is_validated(gid))]
+
+
 @dataclass(frozen=True)
 class GSLCFilename:
     """Parsed fields of a NISAR GSLC granule name."""

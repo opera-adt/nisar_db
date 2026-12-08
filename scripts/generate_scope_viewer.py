@@ -3157,7 +3157,15 @@ APP_JS = r"""
   // helper (scripts/qa_browse_server.py) fetches and extracts them on request,
   // and reads the grid corners that place any of them on the map.
   const DATA_HOST = "https://nisar.asf.earthdatacloud.nasa.gov";
-  const PRODUCT_COLLECTION = {GSLC:"NISAR_L2_GSLC_PROVISIONAL_V1", GUNW:"NISAR_L2_GUNW_PROVISIONAL_V1"};
+  // ASF's folder for a granule's files. The name carries no maturity label:
+  // VALIDATED is CRID P05036 on, and its GUNW folder is not the collection name.
+  // Keep in step with nisar_db.filenames.product_folder.
+  const PRODUCT_FOLDER = {
+    GSLC: ["NISAR_L2_GSLC_PROVISIONAL_V1", "NISAR_L2_GSLC_V1"],
+    GUNW: ["NISAR_L2_GUNW_PROVISIONAL_V1", "L2_L_GUNW"],
+  };
+  const CRID_PART = {GSLC: 13, GUNW: 15};
+  const VALIDATED_FIRST_CRID = "P05036";
   const QA_HELPER_DEFAULT = "http://127.0.0.1:8797";
   // A page the helper served itself carries a marker; it then calls the helper
   // on its own origin, which no browser rule blocks.
@@ -3165,8 +3173,12 @@ APP_JS = r"""
   let qaHelper = SERVED_BY_HELPER ? location.origin : QA_HELPER_DEFAULT;
   try { if (!SERVED_BY_HELPER) qaHelper = localStorage.getItem("nisar-qa-helper") || QA_HELPER_DEFAULT; } catch (e) {}
   function gidKind(gid){ return String(gid).split("_")[3]; }
-  function browseUrl(gid, suffix){ return `${DATA_HOST}/BROWSE/${PRODUCT_COLLECTION[gidKind(gid)]}/${gid}/${gid}${suffix}`; }
-  function productFileUrl(gid, suffix){ return `${DATA_HOST}/NISAR/${PRODUCT_COLLECTION[gidKind(gid)]}/${gid}/${gid}${suffix}`; }
+  function productFolder(gid){
+    const parts = String(gid).split("_"), kind = parts[3];
+    return PRODUCT_FOLDER[kind][parts[CRID_PART[kind]] >= VALIDATED_FIRST_CRID ? 1 : 0];
+  }
+  function browseUrl(gid, suffix){ return `${DATA_HOST}/BROWSE/${productFolder(gid)}/${gid}/${gid}${suffix}`; }
+  function productFileUrl(gid, suffix){ return `${DATA_HOST}/NISAR/${productFolder(gid)}/${gid}/${gid}${suffix}`; }
 
   // A failed check is retried after a while, so starting the helper later
   // needs no reload.
@@ -3251,7 +3263,7 @@ APP_JS = r"""
   }
   function openBrowse(gid){
     const kind = gidKind(gid);
-    if (!PRODUCT_COLLECTION[kind]) return;
+    if (!PRODUCT_FOLDER[kind]) return;
     const card = document.getElementById("browse-card");
     // Above the plot window when opened from it; otherwise under the search
     // results, which drop down over the same corner.

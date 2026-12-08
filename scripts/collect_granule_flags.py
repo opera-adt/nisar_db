@@ -46,14 +46,12 @@ from typing import TYPE_CHECKING
 
 import requests
 
+from nisar_db.filenames import product_folder
+
 if TYPE_CHECKING:
     import h5py
 
 DATA_URL = "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/{collection}/{gid}/{gid}.h5"
-COLLECTIONS = {
-    "GSLC": "NISAR_L2_GSLC_PROVISIONAL_V1",
-    "GUNW": "NISAR_L2_GUNW_PROVISIONAL_V1",
-}
 
 # HDF5 metadata is scattered through the file; small blocks keep each lookup cheap.
 BLOCK_SIZE = 2**18
@@ -85,8 +83,7 @@ def _flag(ds: h5py.Dataset) -> int:
 
 def product_url(gid: str) -> str:
     """Return the HTTPS download URL of a GSLC or GUNW granule."""
-    kind = gid.split("_")[3]
-    return DATA_URL.format(collection=COLLECTIONS[kind], gid=gid)
+    return DATA_URL.format(collection=product_folder(gid), gid=gid)
 
 
 def read_flags(gid: str) -> dict:
