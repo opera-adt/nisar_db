@@ -43,7 +43,11 @@ jobs:
           if [[ -n $(git status -s) ]]; then
             git add -A catalog/
             git commit -m "Update NISAR catalog [skip ci]"
-            git push
+            # main can move during the run (a merge, or the viewer Action's
+            # cache commit); a plain push is then rejected and the day's
+            # catalog is lost, as on 2026-12-08.
+            git pull --rebase --autostash origin main
+            git push origin HEAD:main
           else
             echo "No changes to commit"
           fi
