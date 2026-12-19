@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import threading
 
 import pytest
 
@@ -165,15 +166,20 @@ def test_a_cancel_during_launch_still_stops_the_process(
     marked the job cancelled but left the process running."""
     launcher = make_launcher(block=True)
     jobs = _jobs(tmp_path, launcher)
+    job_id: list[str] = []
+    # The worker may launch before submit() returns the id; wait for it, or
+    # cancel() gets no id at all (KeyError: None, seen in CI).
+    submitted = threading.Event()
 
     def launch_then_cancel(argv, cwd, log):
         proc = launcher(argv, cwd, log)
+        assert submitted.wait(timeout=10)
         jobs.cancel(job_id[0])
         return proc
 
     jobs.launcher = launch_then_cancel
-    job_id = [None]
-    job_id[0] = jobs.submit("create-blackout-dates", {}, "me").id
+    job_id.append(jobs.submit("create-blackout-dates", {}, "me").id)
+    submitted.set()
     assert waiter(lambda: bool(launcher.procs) and launcher.procs[0].terminated)
     assert waiter(lambda: jobs.get(job_id[0]).finished is not None)
     assert jobs.get(job_id[0]).state == "cancelled"
