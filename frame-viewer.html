@@ -1178,8 +1178,7 @@ mitigation applied, mixed mode and dithered. A frame reads <em>all</em>, <em>som
 <em>none</em> of its acquisitions under the current mode / polarization chips; orbit
 type shows its value, or <em>mixed</em>. <strong>Show flags</strong> in the plot window adds one lane
 per flag under the GSLC timeline and the GUNW pair plot, and the hover tooltip
-lists every flag of the granule or pair. <code>scripts/collect_granule_qa.py
---flags-output</code> reads the flags from each product's small <code>QA_STATS.h5</code> (an
+lists every flag of the granule or pair. <code>scripts/collect_granule_qa.py --flags-output</code> reads the flags from each product's small <code>QA_STATS.h5</code> (an
 Earthdata login in <code>~/.netrc</code>), with the orbit type from CMR, into
 <code>catalog/granule_flags.json.gz</code>; the weekly viewer build reads only the
 granules published since the last run. A GUNW's orbit type is its reference

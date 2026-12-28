@@ -1933,8 +1933,7 @@ workflow's own steps. It is also available as <code>nisar-db build-disp-assets</
 <li>processing modes;</li>
 <li>reference dates.</li>
 </ol>
-<p>It needs an Earthdata login and, on a shared service, <code>--allow-job
-build-disp-assets</code>.</p>
+<p>It needs an Earthdata login and, on a shared service, <code>--allow-job build-disp-assets</code>.</p>
 <h3 id="4-run-a-command-as-a-job">4. Run a command as a job<a class="headerlink" href="#4-run-a-command-as-a-job" title="Permanent link">&para;</a></h3>
 <p><code>GET $API/jobs/kinds</code> lists every kind with the JSON schema of its parameters,
 and whether this server runs it:</p>
@@ -2033,8 +2032,7 @@ example <code>{"scope": "globe", "flags": true, "qa": true}</code>). Poll it wit
 <code>GET /build</code>. The result appears as a new dataset and as the page
 <code>/view/&lt;id&gt;</code>.</p>
 <h3 id="5-open-the-viewer-in-a-given-state">5. Open the viewer in a given state<a class="headerlink" href="#5-open-the-viewer-in-a-given-state" title="Permanent link">&para;</a></h3>
-<p>The viewer reads its state from the query string when it loads. <code>GET
-$API/viewer/link</code> checks the parameters and returns the URL:</p>
+<p>The viewer reads its state from the query string when it loads. <code>GET $API/viewer/link</code> checks the parameters and returns the URL:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>curl<span class="w"> </span><span class="s2">"</span><span class="nv">$API</span><span class="s2">/viewer/link?dataset=globe-20261009T193409&amp;product=gunw&amp;cycle=20-25&amp;color=gunw_qa_cm&amp;sky=space&amp;play=spin&amp;fullscreen=1"</span>
 <a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="c1"># {"url": "http://127.0.0.1:8797/view/globe-20261009T193409?product=gunw&amp;cycle=20-25&amp;color=gunw_qa_cm&amp;sky=space&amp;play=spin&amp;fullscreen=1", ...}</span>
 </code></pre></div>
@@ -2133,8 +2131,7 @@ with the map instead.</p>
 <a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">    </span>--cors-origin<span class="w"> </span>https://opera-adt.github.io<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">    </span>--rate-limit<span class="w"> </span><span class="m">60</span><span class="w"> </span>--max-jobs<span class="w"> </span><span class="m">2</span>
 </code></pre></div>
-<p>Add <code>--private-read</code> to require a key for every request, and <code>--allow-job
-download</code> to let <code>jobs</code> keys download granules.</p>
+<p>Add <code>--private-read</code> to require a key for every request, and <code>--allow-job download</code> to let <code>jobs</code> keys download granules.</p>
 </li>
 <li>
 <p><strong>Put TLS in front.</strong> Run a reverse proxy (nginx, Caddy) for HTTPS, so keys
